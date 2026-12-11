@@ -1,0 +1,33 @@
+# Git and local config
+/.git/
+/.gitignore
+/.bundle
+/.env*
+/config/master.key
+/config/credentials/*.key
+
+# Logs, temp files, SQLite databases
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/tmp/pids/*
+!/tmp/pids/.keep
+/storage/*
+!/storage/.keep
+/tmp/storage/*
+!/tmp/storage/.keep
+
+# Build artifacts
+/node_modules/
+/public/assets
+/vendor/bundle
+
+# Local docs and Docker tooling
+/docs
+/.github
+/.devcontainer
+/.dockerignore
+/Dockerfile*
+/docker-compose*.yml
+/justfile

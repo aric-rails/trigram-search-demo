@@ -28,4 +28,5 @@ test:
 # ensure the database is located in a persisted volume.
 production:
   <<: *default
-  # database: path/to/persistent/storage/production.sqlite3
+  # Keep the SQLite file on a persisted volume in Docker (see docker-compose.prod.yml).
+  database: storage/production.sqlite3

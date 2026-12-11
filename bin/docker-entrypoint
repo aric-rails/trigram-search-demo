@@ -1,0 +1,8 @@
+#!/bin/sh -e
+
+# Prepare the SQLite database before booting the Rails server.
+if [ "$1" = "./bin/rails" ] && [ "$2" = "server" ]; then
+  ./bin/rails db:prepare
+fi
+
+exec "$@"

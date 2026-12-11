@@ -1,0 +1,22 @@
+# Development environment
+services:
+  web:
+    container_name: trigram-search-demo_web
+    build:
+      context: .
+      target: development
+      args:
+        BASE_IMAGE: ${ALIYUN_JSWORK_REGISTRY_PREFIX:-crpi-waqi49lkajb6myha.cn-hangzhou.personal.cr.aliyuncs.com/jswork}/ruby-rails:4.0.10-slim-bookworm
+    command: sh -c "rm -f tmp/pids/server.pid && ./bin/rails db:prepare && ./bin/rails server -b 0.0.0.0"
+    volumes:
+      - .:/rails
+      - bundle_cache:/usr/local/bundle
+    ports:
+      - "${PORT:-3000}:3000"
+    stdin_open: true
+    tty: true
+    environment:
+      RAILS_ENV: development
+
+volumes:
+  bundle_cache:
